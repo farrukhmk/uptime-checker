@@ -8,9 +8,10 @@ import time
 
 def check_url(url):
             try:
-                response=requests.get(url, timeout=3)
+                headers = {"User-Agent": "Mozilla/5.0"}
+                response=requests.get(url, timeout=3, headers=headers)
                 print(response.status_code)
-                if response.status_code == 200:
+                if response.status_code >= 200 and response.status_code < 300:
                     status = "UP"
                     print(status)
                 else:
