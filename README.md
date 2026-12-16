@@ -20,9 +20,11 @@ Checks the site or IP periodically and saves the log in a file.
 - to stop, press ctrl+c.
 
 ## Status API
-- Flask is required. In your terminal, install: `pip install flask`
-- Run the Status API: `python3 status_api.py`. It shows the latest status of each URL from `log.csv`. Uptime_checker should be running before status api is executed. 
-- After running the Status API, open the following on your browser: `http://127.0.0.1:5002/status`
-- Sample output: `{"http://127.0.0.1:5001/ping":"DOWN","http://127.0.0.1:5001/slow":"DOWN","https://www.github.com":"UP","https://www.google.com":"UP","https://www.python.org":"UP"}`
-- To check if the status api is up, run the following on your browser: `http://127.0.0.1:5002/ping`
-- Sample output of Ping API: `{"status":"ok"}`
+## Status API
+- Install the dependencies: `pip install -r requirements.txt`
+- Run the Status API: `python3 status_api.py`
+- Open `http://127.0.0.1:5002/status` in your browser. Each time it's called, it reads the URLs in `urls.txt` and checks them live, so the uptime checker doesn't need to be running.
+- A URL is UP if it returns a 2xx response code, and DOWN for any other code or no response within 3 seconds.
+- Sample output: `{"https://www.amazon.com":"UP","https://www.github.com":"UP","https://www.google.com":"UP","https://www.news.com":"UP"}`
+- To check that the Status API itself is up, open `http://127.0.0.1:5002/ping`
+- Sample output: `{"status":"ok"}`
