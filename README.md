@@ -1,6 +1,12 @@
 # Uptime Checker
-
 Checks the site or IP periodically and saves the log in a file. 
+
+## Live Demo
+to demonstrate this, run the following on your browser:
+- http://13.185.6.197:8000/ping  returns `{"status":"ok"}`, confirming that the uptime API is up and running
+- http://13.185.6.197:8000/status  checks the urls live
+- Deployed on AWS EC2 (Ubuntu) behind gunicorn on port 8000. 
+
 
 ## Features
 - List your urls in the `urls.txt` file for the script to check. One URL per line. 
@@ -20,7 +26,6 @@ Checks the site or IP periodically and saves the log in a file.
 - to stop, press ctrl+c.
 
 ## Status API
-## Status API
 - Install the dependencies: `pip install -r requirements.txt`
 - Run the Status API: `python3 status_api.py`
 - Open `http://127.0.0.1:5002/status` in your browser. Each time it's called, it reads the URLs in `urls.txt` and checks them live, so the uptime checker doesn't need to be running.
@@ -28,3 +33,4 @@ Checks the site or IP periodically and saves the log in a file.
 - Sample output: `{"https://www.amazon.com":"UP","https://www.github.com":"UP","https://www.google.com":"UP","https://www.news.com":"UP"}`
 - To check that the Status API itself is up, open `http://127.0.0.1:5002/ping`
 - Sample output: `{"status":"ok"}`
+
