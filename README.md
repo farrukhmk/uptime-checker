@@ -3,8 +3,8 @@ Checks the site or IP periodically and saves the log in a file.
 
 ## Live Demo
 to demonstrate this, run the following on your browser:
-- http://13.185.6.197:8000/ping  returns `{"status":"ok"}`, confirming that the uptime API is up and running
-- http://13.185.6.197:8000/status  checks the urls live
+- http://77.114.58.141:8000/ping  returns `{"status":"ok"}`, confirming that the uptime API is up and running
+- http://77.114.58.141:8000/status  checks the urls live
 - Deployed on AWS EC2 (Ubuntu) behind gunicorn on port 8000. 
 
 
