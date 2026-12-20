@@ -1,36 +1,37 @@
 # Uptime Checker
-Checks the site or IP periodically and saves the log in a file. 
 
-## Live Demo
-to demonstrate this, run the following on your browser:
-- http://77.114.58.141:8000/ping  returns `{"status":"ok"}`, confirming that the uptime API is up and running
-- http://77.114.58.141:8000/status  checks the urls live
-- Deployed on AWS EC2 (Ubuntu) behind gunicorn on port 8000. 
+Monitors a list of URLs periodically, logs results to CSV, and exposes a live Flask Status API deployed on AWS EC2.
 
+## Live Demo (No Setup Needed)
+Deployed on AWS EC2 (Ubuntu) with a permanent Elastic IP, served by `gunicorn` on port `8000` and managed by `systemd` (`uptime-api.service`):
+- `http://77.114.58.141:8000/ping` — returns `{"status":"ok"}`, confirming the API is up.
+- `http://77.114.58.141:8000/status` — reads `urls.txt` and checks each URL live.
 
 ## Features
-- List your urls in the `urls.txt` file for the script to check. One URL per line. 
-- This logs each result (UP/DOWN/TIMEOUT) to a file. It repeats every 10 seconds. 
+- **Periodic Checker (`uptime_checker.py`):** Checks each URL in `urls.txt` every 10 seconds with a 3-second timeout and logs `UP`, `DOWN`, or `TIMEOUT` to `log.csv`. A URL is `UP` on any `2xx` HTTP response.
+- **Status API (`status_api.py`):** Flask API with `/ping` and live `/status` endpoints.
+- **Shell Health Check (`healthcheck.sh`):** Bash script using `curl` that prints `OK`/`DOWN` and exits `0` on HTTP `200` or `1` otherwise.
+- **Automated Tests & CI (`test_api.py`, `.github/workflows/test.yml`):** `pytest` check on `/ping` using Flask's test client, run automatically via GitHub Actions on every push.
 
-## Setup
-- required python3
-- in your terminal, install:
-- `pip install requests`
+## Run Locally (Optional)
+Requires Python 3.
 
-## Usage
-- open file `urls.txt`
-- write the full url. e.g: `https://www.google.com`.
-- put `uptime_checker.py` in the same directory/folder as `urls.txt`.
-- on terminal, make sure to be in the same folder as the script. Use command `ls` to list all the required files.
-- run the following command for the script: `python3 uptime_checker.py`
-- to stop, press ctrl+c.
-
-## Status API
-- Install the dependencies: `pip install -r requirements.txt`
-- Run the Status API: `python3 status_api.py`
-- Open `http://127.0.0.1:5002/status` in your browser. Each time it's called, it reads the URLs in `urls.txt` and checks them live, so the uptime checker doesn't need to be running.
-- A URL is UP if it returns a 2xx response code, and DOWN for any other code or no response within 3 seconds.
-- Sample output: `{"https://www.amazon.com":"UP","https://www.github.com":"UP","https://www.google.com":"UP","https://www.news.com":"UP"}`
-- To check that the Status API itself is up, open `http://127.0.0.1:5002/ping`
-- Sample output: `{"status":"ok"}`
-
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Add one full URL per line in `urls.txt` (e.g., `https://www.google.com`).
+3. Run the periodic checker (`Ctrl+C` to stop):
+   ```bash
+   python3 uptime_checker.py
+   ```
+4. Run the Status API locally:
+   ```bash
+   python3 status_api.py
+   ```
+   Open `http://127.0.0.1:5002/ping` or `http://127.0.0.1:5002/status`.
+5. Run the health check script or test suite:
+   ```bash
+   ./healthcheck.sh
+   pytest
+   ```
